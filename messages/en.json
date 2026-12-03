@@ -160,7 +160,9 @@
     "addSpaceOnMergeLabel": "Add a space when merging subtitles",
     "addSpaceOnMergeDescription": "Insert a single space between merged subtitle texts unless whitespace is already present.",
     "playInBackgroundLabel": "Play in background",
-    "playInBackgroundDescription": "Keep playback running when this tab is not active."
+    "playInBackgroundDescription": "Keep playback running when this tab is not active.",
+    "showSubtitlePreviewLabel": "Show subtitles in video preview",
+    "showSubtitlePreviewDescription": "Display the active subtitle over the video during playback."
   },
   "localSession": {
     "title": "Restore autosaved session?",

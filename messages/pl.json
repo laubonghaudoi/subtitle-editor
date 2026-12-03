@@ -160,7 +160,9 @@
     "addSpaceOnMergeLabel": "Dodaj spację podczas łączenia napisów",
     "addSpaceOnMergeDescription": "Wstaw pojedynczą spację między połączonymi tekstami napisów, chyba że spacja już tam jest.",
     "playInBackgroundLabel": "Odtwarzaj w tle",
-    "playInBackgroundDescription": "Kontynuuj odtwarzanie, gdy ta karta nie jest aktywna."
+    "playInBackgroundDescription": "Kontynuuj odtwarzanie, gdy ta karta nie jest aktywna.",
+    "showSubtitlePreviewLabel": "Pokazuj napisy w podglądzie wideo",
+    "showSubtitlePreviewDescription": "Wyświetlaj bieżące napisy na filmie podczas odtwarzania."
   },
   "localSession": {
     "title": "Przywrócić zapisaną sesję?",

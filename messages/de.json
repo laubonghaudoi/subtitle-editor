@@ -160,7 +160,9 @@
     "addSpaceOnMergeLabel": "Beim Zusammenführen ein Leerzeichen einfügen",
     "addSpaceOnMergeDescription": "Fügt zwischen zusammengeführten Untertiteltexten ein einzelnes Leerzeichen ein, sofern dort nicht bereits Whitespace vorhanden ist.",
     "playInBackgroundLabel": "Im Hintergrund abspielen",
-    "playInBackgroundDescription": "Lässt die Wiedergabe weiterlaufen, wenn dieser Tab nicht aktiv ist."
+    "playInBackgroundDescription": "Lässt die Wiedergabe weiterlaufen, wenn dieser Tab nicht aktiv ist.",
+    "showSubtitlePreviewLabel": "Untertitel in der Videovorschau anzeigen",
+    "showSubtitlePreviewDescription": "Den aktuellen Untertitel während der Wiedergabe im Video anzeigen."
   },
   "localSession": {
     "title": "Automatisch gespeicherte Sitzung wiederherstellen?",

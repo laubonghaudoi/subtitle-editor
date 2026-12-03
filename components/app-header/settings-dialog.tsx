@@ -42,11 +42,14 @@ export default function SettingsDialog({
     setAddSpaceOnMerge,
     playInBackground,
     setPlayInBackground,
+    showSubtitlePreview,
+    setShowSubtitlePreview,
   } = useSubtitleState();
   const overlapClampId = useId();
   const subtitleDurationId = useId();
   const addSpaceOnMergeId = useId();
   const playInBackgroundId = useId();
+  const showSubtitlePreviewId = useId();
 
   const handleClearLocalSession = () => {
     clearLocalSession();
@@ -77,7 +80,7 @@ export default function SettingsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("dialog.settingsTitle")}</DialogTitle>
           <DialogDescription>
@@ -175,6 +178,22 @@ export default function SettingsDialog({
               id={addSpaceOnMergeId}
               checked={addSpaceOnMerge}
               onCheckedChange={(value) => setAddSpaceOnMerge(value)}
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <Label htmlFor={showSubtitlePreviewId} className="text-sm">
+                {t("dialog.showSubtitlePreviewLabel")}
+              </Label>
+              <p className="text-xs text-muted-foreground">
+                {t("dialog.showSubtitlePreviewDescription")}
+              </p>
+            </div>
+            <Switch
+              id={showSubtitlePreviewId}
+              checked={showSubtitlePreview}
+              onCheckedChange={setShowSubtitlePreview}
             />
           </div>
 

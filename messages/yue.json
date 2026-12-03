@@ -160,7 +160,9 @@
     "addSpaceOnMergeLabel": "合併字幕時自動加空格",
     "addSpaceOnMergeDescription": "合併兩段字幕文字時，如果中間本身冇空白，就自動加一個空格。",
     "playInBackgroundLabel": "背景播放",
-    "playInBackgroundDescription": "就算個分頁唔喺前景都繼續播放。"
+    "playInBackgroundDescription": "就算個分頁唔喺前景都繼續播放。",
+    "showSubtitlePreviewLabel": "喺影片預覽顯示字幕",
+    "showSubtitlePreviewDescription": "播放影片時，喺畫面上顯示目前字幕。"
   },
   "localSession": {
     "title": "還原自動儲存嘅工作？",

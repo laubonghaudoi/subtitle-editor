@@ -54,6 +54,8 @@ interface SubtitleStateValue {
   setClampOverlaps: (value: boolean) => void;
   playInBackground: boolean;
   setPlayInBackground: (value: boolean) => void;
+  showSubtitlePreview: boolean;
+  setShowSubtitlePreview: (value: boolean) => void;
 }
 
 interface SubtitleHistoryValue {
@@ -124,6 +126,7 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
   const [addSpaceOnMerge, setAddSpaceOnMerge] = useState<boolean>(false);
   const [clampOverlaps, setClampOverlaps] = useState<boolean>(true);
   const [playInBackground, setPlayInBackground] = useState<boolean>(false);
+  const [showSubtitlePreview, setShowSubtitlePreview] = useState<boolean>(true);
   const [pendingLocalSession, setPendingLocalSession] =
     useState<LocalSessionSnapshot | null>(() => readRecoverableLocalSession());
   const [hasLocalSession, setHasLocalSession] = useState(
@@ -155,6 +158,7 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
       addSpaceOnMerge,
       clampOverlaps,
       playInBackground,
+      showSubtitlePreview,
     }),
     [
       showTrackLabels,
@@ -162,6 +166,7 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
       addSpaceOnMerge,
       clampOverlaps,
       playInBackground,
+      showSubtitlePreview,
     ],
   );
 
@@ -252,6 +257,7 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
     setAddSpaceOnMerge(pendingLocalSession.preferences.addSpaceOnMerge);
     setClampOverlaps(pendingLocalSession.preferences.clampOverlaps);
     setPlayInBackground(pendingLocalSession.preferences.playInBackground);
+    setShowSubtitlePreview(pendingLocalSession.preferences.showSubtitlePreview);
     setHistorySnapshot(
       nextActiveTrackId
         ? (nextHistories.get(nextActiveTrackId) ?? EMPTY_HISTORY)
@@ -413,6 +419,8 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
       setClampOverlaps,
       playInBackground,
       setPlayInBackground,
+      showSubtitlePreview,
+      setShowSubtitlePreview,
     }),
     [
       tracks,
@@ -432,6 +440,8 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
       setClampOverlaps,
       playInBackground,
       setPlayInBackground,
+      showSubtitlePreview,
+      setShowSubtitlePreview,
     ],
   );
 

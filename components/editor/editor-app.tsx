@@ -75,8 +75,13 @@ function MainContent({ faqHref }: EditorAppProps) {
   const waveformRef = useRef<WaveformRef>(null);
   const subtitleListRef = useRef<SubtitleListRef>(null);
   const videoPlayerRef = useRef<VideoPlayerHandle | null>(null);
-  const { tracks, activeTrackId, setActiveTrackId, playInBackground } =
-    useSubtitleState();
+  const {
+    tracks,
+    activeTrackId,
+    setActiveTrackId,
+    playInBackground,
+    showSubtitlePreview,
+  } = useSubtitleState();
   const subtitles = useSubtitles();
   const {
     setInitialSubtitles,
@@ -276,6 +281,7 @@ function MainContent({ faqHref }: EditorAppProps) {
               isPlaying={isPlaying}
               playbackRate={playbackRate}
               playInBackground={playInBackground}
+              showSubtitlePreview={showSubtitlePreview}
             />
           </div>
         </div>

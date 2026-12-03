@@ -9,7 +9,15 @@ export interface LocalSessionPreferences {
   addSpaceOnMerge: boolean;
   clampOverlaps: boolean;
   playInBackground: boolean;
+  showSubtitlePreview: boolean;
 }
+
+type LocalSessionPreferenceInput = Omit<
+  LocalSessionPreferences,
+  "showSubtitlePreview"
+> & {
+  showSubtitlePreview?: boolean;
+};
 
 export interface LocalSessionSnapshot {
   schemaVersion: typeof LOCAL_SESSION_SCHEMA_VERSION;
@@ -23,7 +31,7 @@ export interface LocalSessionSnapshot {
 export interface CreateLocalSessionSnapshotInput {
   tracks: SubtitleTrack[];
   activeTrackId: string | null;
-  preferences: LocalSessionPreferences;
+  preferences: LocalSessionPreferenceInput;
   now?: () => number;
   appVersion?: string;
 }
@@ -31,7 +39,7 @@ export interface CreateLocalSessionSnapshotInput {
 export interface LocalSessionSignatureInput {
   tracks: SubtitleTrack[];
   activeTrackId: string | null;
-  preferences: LocalSessionPreferences;
+  preferences: LocalSessionPreferenceInput;
 }
 
 export interface LocalSessionStorage {
@@ -94,6 +102,7 @@ export function getLocalSessionSignature({
   hash = hashField(hash, preferences.addSpaceOnMerge);
   hash = hashField(hash, preferences.clampOverlaps);
   hash = hashField(hash, preferences.playInBackground);
+  hash = hashField(hash, preferences.showSubtitlePreview ?? true);
   hash = hashField(hash, tracks.length);
 
   for (const track of tracks) {
@@ -132,7 +141,10 @@ export function createLocalSessionSnapshot({
     appVersion,
     tracks: clonedTracks,
     activeTrackId: normalizeActiveTrackId(clonedTracks, activeTrackId),
-    preferences: { ...preferences },
+    preferences: {
+      ...preferences,
+      showSubtitlePreview: preferences.showSubtitlePreview ?? true,
+    },
   };
 }
 
@@ -210,7 +222,9 @@ const parsePreferences = (value: unknown): LocalSessionPreferences | null => {
     typeof value.showSubtitleDuration !== "boolean" ||
     typeof value.addSpaceOnMerge !== "boolean" ||
     typeof value.clampOverlaps !== "boolean" ||
-    typeof value.playInBackground !== "boolean"
+    typeof value.playInBackground !== "boolean" ||
+    (value.showSubtitlePreview !== undefined &&
+      typeof value.showSubtitlePreview !== "boolean")
   ) {
     return null;
   }
@@ -220,6 +234,10 @@ const parsePreferences = (value: unknown): LocalSessionPreferences | null => {
     addSpaceOnMerge: value.addSpaceOnMerge,
     clampOverlaps: value.clampOverlaps,
     playInBackground: value.playInBackground,
+    showSubtitlePreview:
+      typeof value.showSubtitlePreview === "boolean"
+        ? value.showSubtitlePreview
+        : true,
   };
 };
 

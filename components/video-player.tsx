@@ -41,6 +41,7 @@ export interface VideoPlayerProps {
   isPlaying: boolean;
   playbackRate: number;
   playInBackground: boolean;
+  showSubtitlePreview: boolean;
 }
 
 export interface VideoPlayerHandle {
@@ -60,6 +61,7 @@ const VideoPlayer = forwardRef(function VideoPlayer(
     isPlaying,
     playbackRate,
     playInBackground,
+    showSubtitlePreview,
   }: VideoPlayerProps,
   ref: ForwardedRef<VideoPlayerHandle>,
 ) {
@@ -72,6 +74,7 @@ const VideoPlayer = forwardRef(function VideoPlayer(
   const [browserMediaSupport, setBrowserMediaSupport] =
     useState<BrowserMediaSupport | null>(null);
   const playerRef = useRef<HTMLVideoElement | null>(null);
+  const subtitleTrackRef = useRef<HTMLTrackElement | null>(null);
   const vttObjectUrlRef = useRef<string | null>(null);
   const timeToRestore = useRef<number | null>(null); // Ref to store time before remount
 
@@ -178,6 +181,13 @@ const VideoPlayer = forwardRef(function VideoPlayer(
       playerRef.current.playbackRate = playbackRate;
     }
   }, [playbackRate]);
+
+  useEffect(() => {
+    const track = subtitleTrackRef.current?.track;
+    if (track) {
+      track.mode = showSubtitlePreview ? "showing" : "disabled";
+    }
+  }, [showSubtitlePreview, vttUrl]);
 
   useEffect(() => {
     if (!mediaFile) {
@@ -345,12 +355,13 @@ const VideoPlayer = forwardRef(function VideoPlayer(
       >
         {vttUrl ? (
           <track
+            ref={subtitleTrackRef}
             key={vttUrl}
             kind="subtitles"
             src={vttUrl}
             label={t("videoPlayer.subtitles")}
             srcLang="unknown"
-            default
+            default={showSubtitlePreview}
           />
         ) : null}
       </video>
